@@ -521,9 +521,9 @@
 
   /* ========== FOOTER ========== */
   /* Every page ends on the ground: scene-ground.webp (2400 x 760) sits behind
-     the footer, the rover parked at its flag. The ground fades to Deep Space
+     the footer, the rover parked at its pin. The ground fades to Deep Space
      under the footer row; --footer-lift raises the scene where that row
-     stacks and needs more room. When cropped, the flag stays in view. */
+     stacks and needs more room. When cropped, the pin stays in view. */
   footer {
     --footer-lift: 0px;
     position: relative;
@@ -542,7 +542,7 @@
     aspect-ratio: 2400 / 760;
     background:
       linear-gradient(to top, var(--deep-space) 0, rgba(13,17,55,0.9) 13%, rgba(13,17,55,0) 34%),
-      url('/img/brand/scene-ground.webp?v=2') center / 100% 100% no-repeat;
+      url('/img/brand/scene-ground.webp?v=3') center / 100% 100% no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
             mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
     pointer-events: none;

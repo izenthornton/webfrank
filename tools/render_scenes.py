@@ -112,7 +112,7 @@ def render(name, width, height, horizon, focal, cam_h, offset, craters, route,
     offset shifts the noise lattice so each scene is a different stretch of
     ground. route is a list of (x, z) waypoints ending at the pin.
     arrived=False parks the rover at the start and leaves a bare pin for the
-    page to label; True parks it at the pin, under a plain red flag.
+    page to label; True parks it at the pin, which carries a small beacon.
     """
     W, H = width * SS, height * SS
     cx = width / 2.0
@@ -173,8 +173,9 @@ def render(name, width, height, horizon, focal, cam_h, offset, craters, route,
                 d.line([px(psx[k]), px(psy[k]), px(psx[k]), px(top)], fill=RED, width=int(px(2.4)))
                 d.ellipse([px(psx[k] - 4), px(psy[k] - 4), px(psx[k] + 4), px(psy[k] + 4)], fill=RED)
                 d.ellipse([px(psx[k] - 1.6), px(psy[k] - 1.6), px(psx[k] + 1.6), px(psy[k] + 1.6)], fill=WHITE)
-                if arrived:
-                    d.rectangle([px(psx[k]), px(top), px(psx[k] + height * 0.062), px(top + height * 0.034)], fill=RED)
+                if arrived:                              # a beacon on the pin, not a flag
+                    d.ellipse([px(psx[k] - 6), px(top - 6), px(psx[k] + 6), px(top + 6)], fill=WHITE)
+                    d.ellipse([px(psx[k] - 2.6), px(top - 2.6), px(psx[k] + 2.6), px(top + 2.6)], fill=RED)
                 pin_top = (psx[k], top)
             if k == (len(path) - 1 if arrived else 0):   # the rover, parked just left of the point
                 u = focal * 0.27 / z                     # rover length, px
@@ -230,7 +231,7 @@ if __name__ == "__main__":
                     (5.2, 10.4, 1.9, 0.5), (-5.6, 12.0, 2.2, 0.5), (0.6, 13.2, 1.3, 0.3)],
            route=[(-1.75, 4.3), (-0.9, 4.7), (-0.1, 5.0), (-0.5, 5.7), (0.4, 6.4), (1.3, 7.2), (2.05, 7.5)],
            arrived=False, star_seed=5)
-    # Page end, behind the contact block and footer: the rover has arrived at its flag.
+    # Page end, behind the contact block and footer: the rover has arrived at its pin.
     render("scene-ground", 2400, 760, horizon=250, focal=1900.0, cam_h=0.9, offset=23.0,
            craters=[(-4.2, 6.0, 1.3, 0.4), (2.6, 4.4, 0.7, 0.22), (4.4, 9.6, 1.7, 0.45),
                     (-1.2, 11.4, 1.6, 0.4), (-6.5, 12.5, 2.0, 0.5)],
