@@ -22,12 +22,12 @@ research/index.html  FRANK Research Group, at /research
 sarplan/index.html   SARPlan demo, at /sarplan (self-contained, predates the split)
 css/site.css         Every style on the site
 js/site.js           Menu toggle, scroll reveal, mailto clipboard fallback,
-                     film autoplay and the rover viewer
+                     film autoplay
 img/brand/           Logo, favicon, OG card, star tile, mesh scenes
 img/people/          Team, advisory board and research group headshots
 img/partners/        Partner logos
 img/what/            The pictures on the What we do page, taken from the deck
-img/rover/           Lunar rover renders: three surface scenes and five studio views
+img/rover/           Lunar rover renders: three surface scenes
 video/               The concept film on What we do, with its poster frame
 tools/               render_scenes.py, which draws the mesh scenes
 CNAME                Custom domain for GitHub Pages
@@ -120,10 +120,8 @@ hello@frank.space
 ## Rover renders and film
 
 The surface renders in `img/rover/` have their black sky lifted to Deep Space so
-they run into the page. The studio renders were 4:3; their backdrop is stretched
-at each side to 16:9 and tinted toward Starlight so they sit in the palette.
-Each view has a 320 px `-thumb` for the viewer strip on What we do. The home
-page band uses `surface-tracks-wide.webp`.
+they run into the page. Two sit side by side on What we do; the home page band
+uses `surface-tracks-wide.webp`.
 
 `video/power-line-1km.mp4` is 1280 x 720 H.264 with no sound. It plays muted
 while on screen and pauses off it; visitors who ask for reduced motion get the

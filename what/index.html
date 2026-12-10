@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/site.css?v=8" />
+<link rel="stylesheet" href="/css/site.css?v=9" />
 </head>
 <body>
 
@@ -133,35 +133,13 @@
 
     <div class="subsection reveal">
       <h3 class="subsection-title">The lunar rover</h3>
-      <figure class="viewer-stage">
-        <img id="viewerImg" src="/img/rover/surface-front.webp" width="2000" height="1125" alt="Render of the rover on the lunar surface beside a shallow crater." />
-        <figcaption id="viewerLabel" class="viewer-label">On the surface</figcaption>
-      </figure>
-      <div class="viewer-strip" id="viewerStrip" aria-label="Rover views">
-        <a class="viewer-thumb is-on" href="/img/rover/surface-front.webp" data-label="On the surface" data-alt="Render of the rover on the lunar surface beside a shallow crater." aria-current="true">
-          <img src="/img/rover/surface-front-thumb.webp" width="320" height="180" alt="On the surface" loading="lazy" />
-        </a>
-        <a class="viewer-thumb" href="/img/rover/surface-tracks.webp" data-label="Tracks" data-alt="Render of the rover from behind, its wheel tracks running back across the regolith.">
-          <img src="/img/rover/surface-tracks-thumb.webp" width="320" height="180" alt="Tracks" loading="lazy" />
-        </a>
-        <a class="viewer-thumb" href="/img/rover/surface-above.webp" data-label="From above" data-alt="Render of the rover from above, among craters, with its open payload bay visible.">
-          <img src="/img/rover/surface-above-thumb.webp" width="320" height="180" alt="From above" loading="lazy" />
-        </a>
-        <a class="viewer-thumb" href="/img/rover/studio-open.webp" data-label="Layout" data-alt="Studio render of the rover with the chassis open: battery packs, motors and a payload bay.">
-          <img src="/img/rover/studio-open-thumb.webp" width="320" height="180" alt="Layout" loading="lazy" />
-        </a>
-        <a class="viewer-thumb" href="/img/rover/studio-top.webp" data-label="Top" data-alt="Studio render of the rover from directly above.">
-          <img src="/img/rover/studio-top-thumb.webp" width="320" height="180" alt="Top" loading="lazy" />
-        </a>
-        <a class="viewer-thumb" href="/img/rover/studio-side.webp" data-label="Side" data-alt="Studio render of the rover from the side.">
-          <img src="/img/rover/studio-side-thumb.webp" width="320" height="180" alt="Side" loading="lazy" />
-        </a>
-        <a class="viewer-thumb" href="/img/rover/studio-front.webp" data-label="Front" data-alt="Studio render of the rover from the front.">
-          <img src="/img/rover/studio-front-thumb.webp" width="320" height="180" alt="Front" loading="lazy" />
-        </a>
-        <a class="viewer-thumb" href="/img/rover/studio-inside.webp" data-label="Inside" data-alt="Close studio render of the electronics bay and battery packs.">
-          <img src="/img/rover/studio-inside-thumb.webp" width="320" height="180" alt="Inside" loading="lazy" />
-        </a>
+      <div class="shots pair">
+        <figure class="shot">
+          <img src="/img/rover/surface-front.webp" width="2000" height="1125" alt="Render of the rover on the lunar surface beside a shallow crater." loading="lazy" />
+        </figure>
+        <figure class="shot">
+          <img src="/img/rover/surface-above.webp" width="2000" height="1125" alt="Render of the rover from above, among craters." loading="lazy" />
+        </figure>
       </div>
     </div>
   </div>
@@ -201,7 +179,7 @@
   </div>
 </footer>
 
-<script src="/js/site.js?v=2"></script>
+<script src="/js/site.js?v=3"></script>
 
 </body>
 </html>

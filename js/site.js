@@ -59,36 +59,3 @@
     }, { threshold: 0.5 });
     films.forEach(v => watch.observe(v));
   })();
-
-  // Rover viewer: a thumbnail swaps its view into the stage. Without script
-  // each thumbnail is a plain link to its picture.
-  (function () {
-    const strip = document.getElementById('viewerStrip');
-    const stage = document.getElementById('viewerImg');
-    const label = document.getElementById('viewerLabel');
-    if (!strip || !stage) return;
-    const thumbs = Array.from(strip.querySelectorAll('.viewer-thumb'));
-    function show(t) {
-      const next = new Image();
-      stage.classList.add('swapping');
-      next.onload = () => {
-        stage.src = t.href;
-        stage.alt = t.dataset.alt;
-        label.textContent = t.dataset.label;
-        stage.classList.remove('swapping');
-      };
-      next.src = t.href;
-      thumbs.forEach(o => { o.classList.toggle('is-on', o === t); o.removeAttribute('aria-current'); });
-      t.setAttribute('aria-current', 'true');
-    }
-    thumbs.forEach((t, i) => {
-      t.addEventListener('click', (ev) => { ev.preventDefault(); show(t); });
-      t.addEventListener('keydown', (ev) => {
-        const step = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
-        if (!step) return;
-        ev.preventDefault();
-        const n = thumbs[(i + step + thumbs.length) % thumbs.length];
-        n.focus(); show(n);
-      });
-    });
-  })();
