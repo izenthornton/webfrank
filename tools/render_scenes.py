@@ -61,6 +61,50 @@ def catmull_rom(pts, n=60):
     return np.array(out)
 
 
+def draw_rover(d, px, x, y, u):
+    """The deck's rover, side on: two toothed wheels, a pale body, a camera mast.
+
+    (x, y) is the middle of the ground under it and u its length, both in
+    output pixels; px scales to the supersampled canvas.
+    """
+    body, top, side = (236, 237, 250), (206, 209, 236), (160, 165, 208)
+    dark, arm, far = (58, 66, 122), (108, 115, 170), (96, 103, 158)
+
+    def P(ax, ay):
+        return (px(x + ax * u), px(y + ay * u))
+
+    def disc(ax, ay, r, fill):
+        d.ellipse([P(ax - r, ay - r), P(ax + r, ay + r)], fill=fill)
+
+    def line(pts, fill, w):
+        d.line([P(*q) for q in pts], fill=fill, width=max(1, int(px(w * u))))
+
+    d.ellipse([P(-0.62, -0.075), P(0.62, 0.065)], fill=(7, 10, 44))            # shadow
+    for wx in (-0.19, 0.44):                                                    # far wheels
+        disc(wx, -0.185, 0.115, far)
+    line([(-0.287, -0.50), (-0.336, -0.685)], top, 0.012)                       # antenna
+    disc(-0.336, -0.685, 0.016, WHITE)
+    d.rectangle([P(-0.110, -0.76), P(-0.082, -0.54)], fill=top)                 # mast
+    d.rounded_rectangle([P(-0.19, -0.83), P(-0.02, -0.745)], px(0.012 * u), fill=top)
+    d.pieslice([P(0.075, -0.64), P(0.205, -0.51)], 180, 360, fill=side)         # dome
+    d.polygon([P(0.17, -0.54), P(0.29, -0.575), P(0.29, -0.31), P(0.17, -0.275)], fill=side)
+    d.polygon([P(-0.32, -0.54), P(0.17, -0.54), P(0.29, -0.575), P(-0.20, -0.575)], fill=top)
+    d.rounded_rectangle([P(-0.32, -0.54), P(0.17, -0.275)], px(0.02 * u), fill=body)
+    d.rounded_rectangle([P(-0.25, -0.44), P(-0.12, -0.35)], px(0.018 * u), fill=dark)
+    disc(-0.185, -0.395, 0.022, arm)
+    for vx in (-0.064, -0.011, 0.042):                                          # vents
+        line([(vx, -0.435), (vx, -0.36)], top, 0.012)
+    line([(-0.32, -0.14), (-0.04, -0.30), (0.32, -0.14)], arm, 0.03)            # rocker
+    line([(-0.26, -0.20), (0.26, -0.20)], arm, 0.022)
+    disc(-0.04, -0.30, 0.03, arm)
+    for wx in (-0.32, 0.32):                                                    # near wheels
+        for a in np.linspace(0, 2 * np.pi, 18, endpoint=False):
+            disc(wx + 0.132 * np.cos(a), -0.14 + 0.132 * np.sin(a), 0.017, top)
+        disc(wx, -0.14, 0.13, top)
+        disc(wx, -0.14, 0.078, dark)
+        disc(wx, -0.14, 0.042, WHITE)
+
+
 def render(name, width, height, horizon, focal, cam_h, offset, craters, route,
            arrived, star_seed, z_far=17.0, quality=80):
     """Draw one scene and save it as img/brand/<name>.webp.
@@ -132,14 +176,9 @@ def render(name, width, height, horizon, focal, cam_h, offset, craters, route,
                 if arrived:
                     d.rectangle([px(psx[k]), px(top), px(psx[k] + height * 0.062), px(top + height * 0.034)], fill=RED)
                 pin_top = (psx[k], top)
-            if k == (len(path) - 1 if arrived else 0):   # the rover
-                s = focal * 0.19 / z                     # body width, px
-                bx, by = psx[k] - s * 0.62, psy[k] + s * 0.05
-                wheel = mix(DEEP, STAR, 0.95)
-                d.rounded_rectangle([px(bx - s * 0.56), px(by - s * 0.30), px(bx - s * 0.40), px(by + s * 0.06)], px(s * 0.03), fill=wheel)
-                d.rounded_rectangle([px(bx + s * 0.40), px(by - s * 0.30), px(bx + s * 0.56), px(by + s * 0.06)], px(s * 0.03), fill=wheel)
-                d.rounded_rectangle([px(bx - s * 0.5), px(by - s * 0.56), px(bx + s * 0.5), px(by - s * 0.08)], px(s * 0.09), fill=WHITE)
-                d.rectangle([px(bx - s * 0.10), px(by - s * 0.78), px(bx + s * 0.10), px(by - s * 0.55)], fill=RED)
+            if k == (len(path) - 1 if arrived else 0):   # the rover, parked just left of the point
+                u = focal * 0.27 / z                     # rover length, px
+                draw_rover(d, px, psx[k] - u * 0.60, psy[k] + u * 0.03, u)
 
     # mesh, far row first; each row first fills everything below its profile
     x_half = (width / 2 + 60) * z_far / focal

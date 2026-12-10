@@ -62,7 +62,13 @@ python3 tools/render_scenes.py     # needs numpy and Pillow
 Seeds and waypoints are fixed, so a re-run reproduces the same landscape. The
 hero's flag is an HTML element pinned to the end of the route; the script prints
 that pin's position, and if the hero route changes those two percentages go into
-`.flag` in `css/site.css`. `og-card.jpg` is a 1200 x 630 capture of the hero.
+`.flag` in `css/site.css`. `og-card.jpg` is a 1200 x 630 capture of the hero. The
+rover is drawn after the deck's. Both scenes carry a `?v=` in `css/site.css`;
+bump it when they are re-rendered.
+
+The One operator, many rovers drawing on What we do is the deck's own slide with
+its text removed (`img/what/one-operator-many-rovers.webp`, plus its left and
+right halves for narrow screens). Its labels are HTML set over it by percentage.
 
 ## Run locally
 

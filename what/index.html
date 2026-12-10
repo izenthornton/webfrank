@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/site.css?v=6" />
+<link rel="stylesheet" href="/css/site.css?v=7" />
 </head>
 <body>
 
@@ -70,24 +70,38 @@
 
     <div class="subsection reveal">
       <h3 class="subsection-title">One operator, many rovers</h3>
-      <div class="compare">
+      <!-- Wide screens: the deck's operational view, whole. -->
+      <figure class="ov1 ov1-wide">
+        <figcaption class="ov1-tags">
+          <span class="tag amber">Today: one control room per rover</span>
+          <span class="tag cyan">With FRANK: one operator for the fleet</span>
+        </figcaption>
+        <div class="diagram">
+          <img src="/img/what/one-operator-many-rovers.webp" width="2400" height="1200" alt="Left: a drive team on Earth trading commands and images with one rover. Right: one operator on Earth sends a single wireless command to five rovers, each driving its own route." />
+          <span class="place" style="left:50.1%; top:40.8%">Earth</span>
+          <span style="right:68.9%; top:45%">commands</span>
+          <span style="left:35.1%; top:45%">images</span>
+          <span class="hl" style="left:76.6%; top:44.6%">one wireless command</span>
+        </div>
+      </figure>
+
+      <!-- Narrow screens: the same drawing in two halves, each under its tag. -->
+      <div class="ov1 ov1-split">
         <figure>
-          <figcaption class="tag">Today: one control room per rover</figcaption>
+          <figcaption><span class="tag amber">Today: one control room per rover</span></figcaption>
           <div class="diagram">
-            <img src="/img/what/one-control-room-per-rover.webp" width="845" height="518" alt="A drive team on Earth exchanging commands and images with a single rover on the Moon." />
-            <span class="place" style="left:16%; top:40%">Earth</span>
-            <span style="right:54%; top:50%">commands</span>
-            <span style="left:57%; top:50%">images</span>
-            <span class="place end" style="right:4%; top:51%">Moon</span>
+            <img src="/img/what/one-control-room-per-rover.webp" width="1200" height="1200" alt="A drive team on Earth trading commands and images with one rover on the Moon." />
+            <span class="place" style="left:93%; top:40.8%">Earth</span>
+            <span style="right:37.8%; top:45%">commands</span>
+            <span style="left:70.2%; top:45%">images</span>
           </div>
         </figure>
         <figure>
-          <figcaption class="tag red">With FRANK: one operator for the fleet</figcaption>
+          <figcaption><span class="tag cyan">With FRANK: one operator for the fleet</span></figcaption>
           <div class="diagram">
-            <img src="/img/what/one-operator-for-the-fleet.webp" width="844" height="518" alt="One operator on Earth sending a single command to five rovers on the Moon, each driving its own route." />
-            <span class="place" style="left:16%; top:40%">Earth</span>
-            <span class="hl" style="left:48%; top:35%">one command</span>
-            <span class="place end" style="right:4%; top:51%">Moon</span>
+            <img src="/img/what/one-operator-for-the-fleet.webp" width="1200" height="1200" alt="One operator on Earth sends a single wireless command to five rovers on the Moon, each driving its own route." />
+            <span class="place" style="left:7%; top:40.8%">Earth</span>
+            <span class="hl" style="left:53.2%; top:44.6%">one wireless command</span>
           </div>
         </figure>
       </div>
@@ -95,7 +109,7 @@
 
     <div class="shots reveal">
       <figure class="shot">
-        <img src="/img/what/field-rover.webp" width="1200" height="1009" alt="The FRANK test rover on loose sand." />
+        <img class="cutout" src="/img/what/field-rover.webp" width="1200" height="900" alt="The FRANK test rover." />
         <figcaption>
           <h3>FRANK</h3>
           <p>A learned policy of about 1M parameters, running on a Raspberry Pi 5.</p>
