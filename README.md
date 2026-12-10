@@ -120,9 +120,10 @@ hello@frank.space
 ## Rover renders and film
 
 The surface renders in `img/rover/` have their black sky lifted to Deep Space so
-they run into the page. Two sit side by side on What we do; the home page band
-uses `surface-tracks-wide.webp`.
+they run into the page. Two sit side by side on What we do; the home page band,
+above the contact block, uses `surface-tracks-wide.webp`.
 
-`video/power-line-1km.mp4` is 1280 x 720 H.264 with no sound. It plays muted
+`video/power-line-1km.mp4` is 1280 x 720 H.264 with no sound. It is on the home
+page, under the hero, and on What we do. It plays muted
 while on screen and pauses off it; visitors who ask for reduced motion get the
 poster and the controls. `js/site.js` carries a `?v=` like the stylesheet.

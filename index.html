@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/site.css?v=9" />
+<link rel="stylesheet" href="/css/site.css?v=10" />
 </head>
 <body>
 
@@ -74,13 +74,20 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="band-title">
-  <img class="band-img" src="/img/rover/surface-tracks-wide.webp" width="2400" height="1350" alt="Render of a four-wheeled rover on the lunar surface, its tracks running back across the regolith." />
+<section class="lead" aria-labelledby="lead-title">
   <div class="container">
-    <div class="band-text reveal">
-      <div class="band-label">What we do</div>
-      <h2 id="band-title">One command.<br />Then the rover drives itself.</h2>
-      <a href="/what/" class="btn btn-primary">See how <span class="arr">→</span></a>
+    <div class="split reveal">
+      <div class="split-text">
+        <div class="kicker">What we do</div>
+        <h2 id="lead-title">One command.<br />Then the rover drives itself.</h2>
+        <a href="/what/" class="btn btn-primary">See how <span class="arr">→</span></a>
+      </div>
+      <figure class="film">
+        <div class="film-frame">
+          <video src="/video/power-line-1km.mp4" poster="/video/power-line-1km.jpg" width="1280" height="720" muted loop playsinline controls preload="none" data-autoplay></video>
+        </div>
+        <figcaption>Concept animation: three rovers run a power line 1 km out and connect it.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -133,6 +140,10 @@
       </a>
     </div>
   </div>
+</section>
+
+<section class="band" aria-label="The rover on the lunar surface">
+  <img class="band-img" src="/img/rover/surface-tracks-wide.webp" width="2400" height="1350" alt="Render of a four-wheeled rover on the lunar surface, its tracks running back across the regolith." loading="lazy" />
 </section>
 
 <section id="contact" class="cta-section">
