@@ -23,6 +23,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/css/site.css?v=10" />
+<style>
+  /* Staff under the founders: one card at founder width, centred on its own row. */
+  .people-grid.three.solo { grid-template-columns: minmax(0, calc((100% - 44px) / 3)); justify-content: center; margin-top: 22px; }
+  @media (max-width: 900px) { .people-grid.three.solo { grid-template-columns: minmax(0, calc((100% - 22px) / 2)); } }
+  @media (max-width: 620px) { .people-grid.three.solo { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -96,6 +102,20 @@
           Owns the policy and the simulator. UC Berkeley Cognitive Science.
           Research apprentice at Berkeley's DNA Sequencing Facility (URAP):
           Python pipelines on Savio, Berkeley's supercomputer.
+        </div>
+      </a>
+    </div>
+    <div class="people-grid three solo reveal">
+      <a class="member-card" href="https://www.linkedin.com/in/jake-scheid-405600321/" target="_blank" rel="noopener noreferrer" aria-label="Jacob Scheid on LinkedIn">
+        <div class="member-photo">
+          <img src="/img/people/jacob-scheid.jpg?v=1" alt="Jacob Scheid" />
+        </div>
+        <div class="member-name">Jacob Scheid</div>
+        <div class="member-role">Operations Manager</div>
+        <div class="member-bio">
+          Runs day-to-day operations. Former Pickup Department Lead at Pick 'n Save:
+          e-commerce order fulfillment, team leadership and staff scheduling.
+          CRM-driven sales at Boucher Automotive Group. Milwaukee Area Technical College.
         </div>
       </a>
     </div>
