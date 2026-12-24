@@ -126,4 +126,5 @@ above the contact block, uses `surface-tracks-wide.webp`.
 `video/power-line-1km.mp4` is 1280 x 720 H.264 with no sound. It is on the home
 page, under the hero, and on What we do. It plays muted
 while on screen and pauses off it; visitors who ask for reduced motion get the
-poster and the controls. `js/site.js` carries a `?v=` like the stylesheet.
+poster and the controls. `js/site.js` carries a `?v=` like the stylesheet, and so
+do the video and its poster; bump it when the file is replaced.
